@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SlowCoin Clicker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Modal de connexion/inscription -->
+    <div id="authModal" class="auth-modal">
+        <div class="auth-modal-content">
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-tab="login">Connexion</button>
+                <button class="auth-tab" data-tab="register">Inscription</button>
+            </div>
+            
+            <div id="loginForm" class="auth-form active">
+                <h2>Connexion</h2>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="loginEmail" placeholder="votre@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Mot de passe</label>
+                    <input type="password" id="loginPassword" placeholder="••••••••" required>
+                </div>
+                <button id="loginBtn" class="auth-btn">Se connecter</button>
+                <div id="loginError" class="error-message"></div>
+            </div>
+            
+            <div id="registerForm" class="auth-form">
+                <h2>Inscription</h2>
+                <div class="form-group">
+                    <label>Pseudo</label>
+                    <input type="text" id="registerPseudo" placeholder="Votre pseudo" maxlength="20" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="registerEmail" placeholder="votre@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Mot de passe</label>
+                    <input type="password" id="registerPassword" placeholder="••••••••" minlength="6" required>
+                </div>
+                <button id="registerBtn" class="auth-btn">S'inscrire</button>
+                <div id="registerError" class="error-message"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="gameContainer" style="display: none;">
+        <!-- Section gauche -->
+        <div class="left-section">
+            <h1>
+                <span class="icon">₿</span>
+                SlowCoin Clicker
+                <span class="icon">₿</span>
+            </h1>
+            
+            <div class="main-currency">
+                <span id="coinCount" class="currency-value">0</span>
+            </div>
+            
+            <div class="currency-per-second">
+                <span id="coinsPerSecond" class="per-second-value">0</span> par seconde
+            </div>
+            
+            <div class="additional-stats">
+                <div class="stat-box">
+                    <span class="stat-label">SlowCoins totaux</span>
+                    <span id="totalCoins" class="stat-value">0</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">Cliques</span>
+                    <span id="totalClicks" class="stat-value">0</span>
+                </div>
+            </div>
+            
+            <div class="coin-container">
+                <div id="coin" class="coin">
+                    <div class="coin-face">
+                        <div class="coin-symbol">₿</div>
+                        <div class="coin-text">SLOW</div>
+                    </div>
+                </div>
+                <div id="clickEffect" class="click-effect"></div>
+            </div>
+        </div>
+
+        <!-- Section milieu -->
+        <div class="middle-section">
+            <div class="status-bar">
+                <span class="status-icon">💎</span>
+                <span id="statusMessage" class="status-text">Cliquez sur la SlowCoin pour commencer...</span>
+            </div>
+            
+            <div class="leaderboard-section">
+                <div class="user-info">
+                    <div class="user-display">
+                        <span class="user-icon">👤</span>
+                        <span id="currentUserPseudo" class="user-pseudo">Non connecté</span>
+                        <button id="logoutBtn" class="logout-btn" style="display: none;">Déconnexion</button>
+                    </div>
+                </div>
+                <h3>
+                    <span class="icon">🏆</span>
+                    Classement
+                </h3>
+                <button id="saveScoreBtn" class="save-btn">Enregistrer mon score</button>
+                <div id="leaderboard" class="leaderboard-list">
+                    <div class="loading">Chargement...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section droite -->
+        <div class="right-section">
+            <h2>
+                <span class="icon">🛒</span>
+                Boutique
+            </h2>
+            <div id="upgrades" class="upgrades-list">
+                <!-- Les améliorations seront générées par JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
